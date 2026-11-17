@@ -65,7 +65,7 @@ export default function Home() {
               Selected work
             </p>
             <Link
-              href="/projects/4"
+              href="/projects/5"
               className="group inline-flex items-center gap-2.5 self-start text-sm font-medium text-brand sm:self-auto"
             >
               {/* signal colours without the pulsing dot: the pulse is the
@@ -74,7 +74,7 @@ export default function Home() {
                 New
               </span>
               <span className="underline-offset-4 group-hover:underline">
-                GreenMobility
+                TechBBQ Tool Hub
               </span>
               <svg
                 width="14"

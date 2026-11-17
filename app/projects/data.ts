@@ -223,6 +223,42 @@ export const projects: Record<string, Project> = {
     ],
     tools: ["Figma"],
   },
+  "5": {
+    id: 5,
+    title: "TechBBQ Tool Hub",
+    tagline: "One place to start the workday.",
+    category: "UX Research & Information Architecture",
+    year: "2026",
+    description:
+      "A research-based internal hub for TechBBQ's tools, knowledge and onboarding",
+    question:
+      "How might one shared entry point support different roles without becoming another overwhelming collection of links?",
+    role: ["UX Research & Information Architecture Consultant"],
+    focus: [
+      "UX Research",
+      "Information Architecture",
+      "Prototyping",
+      "Usability Testing",
+      "Onboarding",
+    ],
+    engagement: "Internship at TechBBQ",
+    overview:
+      "Over about ten weeks at TechBBQ, Scandinavia's largest startup and tech event, I researched how staff find their tools and knowledge, tested three information architectures, and designed a high-fidelity Tool Hub prototype.",
+    problem:
+      "Staff work across many tools that don't talk to each other, with no single place to start the day, find a tool or look something up again.",
+    solution:
+      "A hub with four sections, each answering one question, in an Employee and a Volunteer/intern view.",
+    results: [
+      "Average SUS of 86.9 across four employees, against an industry average of 68",
+      "Three IA hypotheses and four rounds of testing behind the final structure",
+      "Twelve iterations, each traced to a specific finding",
+    ],
+    image: "/images/techbbq/01-home.jpg",
+    cover: "/images/techbbq/01-home.jpg",
+    coverDevice: "laptop",
+    process: [],
+    tools: ["Figma", "FigJam", "Figma Make", "Useberry", "Claude"],
+  },
 };
 
 export const projectList = Object.values(projects);
