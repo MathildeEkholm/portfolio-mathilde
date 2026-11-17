@@ -780,13 +780,29 @@ export default function TechBBQCaseStudy() {
                 />
               </div>
             </div>
-            <Photo
-              src="/images/techbbq/handover-title.jpg"
-              alt="Title slide of the handover presentation: TechBBQ Tool Hub, from research to prototype, and what to build next"
-              width={1800}
-              height={2400}
-              caption="The handover presentation, 6 November 2026."
-            />
+            <figure>
+              <div className="grid grid-cols-2 gap-4">
+                <Image
+                  src="/images/techbbq/handover-title.jpg"
+                  alt="Title slide of the handover presentation: TechBBQ Tool Hub, from research to prototype, and what to build next"
+                  width={1800}
+                  height={2400}
+                  sizes="(min-width: 768px) 240px, 50vw"
+                  className="h-auto w-full rounded-2xl ring-1 ring-line-soft"
+                />
+                <Image
+                  src="/images/techbbq/handover-presenting.jpg"
+                  alt="Mathilde presenting the handover to the team"
+                  width={886}
+                  height={1181}
+                  sizes="(min-width: 768px) 240px, 50vw"
+                  className="h-auto w-full rounded-2xl ring-1 ring-line-soft"
+                />
+              </div>
+              <figcaption className="mt-3 text-sm text-ink-subtle">
+                The handover presentation, 6 November 2026.
+              </figcaption>
+            </figure>
           </div>
 
           <div className="mt-16 grid gap-6 md:grid-cols-3">
