@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 // Device frames, the arrow icon and the real project screens, shared by the
-// homepage's Selected Work and the explorations.
+// homepage's Selected Work and the Projects page.
 
 /* the phone frame and layered shadow, sized for phones around 140–220px wide */
 export function Phone({

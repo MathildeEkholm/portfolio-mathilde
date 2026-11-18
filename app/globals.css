@@ -62,25 +62,6 @@
   --cta-fg: #9fe0d6;
 }
 
-/* used by the Digital Playground exploration's project panel. Movement only,
-   never opacity: if the animation is paused or throttled, the text must still
-   be fully visible. */
-@keyframes pg-fade {
-  from {
-    transform: translateY(10px);
-  }
-  to {
-    transform: none;
-  }
-}
-
-/* used by the Bold exploration's discipline ticker; two copies, so -50% loops */
-@keyframes bold-ticker {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 @theme inline {
   --color-surface: var(--surface);
   --color-surface-muted: var(--surface-muted);
