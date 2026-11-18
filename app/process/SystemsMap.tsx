@@ -21,11 +21,12 @@ const useCompact = () =>
  * (parts to findings) and spokes (findings to the core) wire every layer to its
  * neighbours, and they never fade.
  *
- * Everything is labelled and visible by default, so the map reads without any
- * interaction. Choosing a perspective in the list (or hovering its layer)
- * brings that layer forward together with the connections it shares; layers
- * next to it stay fairly present, the far one steps back further, but nothing
- * disappears. The list is the accessible version; the drawing is decorative.
+ * The default is a neutral overview: everything labelled and fully visible.
+ * Selecting a perspective in the list (or hovering it, or its layer, as a
+ * preview) brings that layer forward together with the connections it shares;
+ * layers next to it stay fairly present, the far one steps back further, but
+ * nothing disappears. Selecting it again returns to the overview. The list is
+ * the accessible version; the drawing is decorative.
  */
 
 const perspectives = [
@@ -78,7 +79,22 @@ const threads: [number, number][] = [
 ];
 
 export default function SystemsMap() {
-  const [active, setActive] = useState<number | null>(null);
+  // The overview (nothing selected) is the default. A click selects a
+  // perspective and a second click on it returns to the overview; hovering
+  // only previews, so it never fights the toggle.
+  const [selected, setSelected] = useState<number | null>(null);
+  const [preview, setPreview] = useState<number | null>(null);
+  // After a click, that item ignores hover until the pointer leaves it, so
+  // clicking a selected perspective visibly returns to the overview instead
+  // of the hover preview immediately lighting it up again.
+  const [quiet, setQuiet] = useState<number | null>(null);
+  const active = preview ?? selected;
+  const setActive = setPreview;
+  const toggle = (n: number) => {
+    setQuiet(n);
+    setPreview(null);
+    setSelected((current) => (current === n ? null : n));
+  };
   const compact = useCompact();
   // label sizes in drawing units; compact sizes offset the narrower render
   const size = compact
@@ -221,10 +237,10 @@ export default function SystemsMap() {
             />
             <circle cx={C} cy={C} r={R_CORE} className="fill-brand" />
             <text x={C} y={C - 2} textAnchor="middle" className="fill-surface font-semibold" style={{ fontSize: size.core }}>
-              Make it
+              Design
             </text>
             <text x={C} y={C + size.core + 4} textAnchor="middle" className="fill-surface font-semibold" style={{ fontSize: size.core }}>
-              tangible
+              decisions
             </text>
           </g>
         </svg>
@@ -233,19 +249,23 @@ export default function SystemsMap() {
       {/* the readable version of the map, and its controls */}
       <ol className="space-y-1 md:col-span-5">
         {perspectives.map((p) => {
+          // highlighted while previewed or selected; "pressed" only when selected
           const on = active === p.n;
           return (
             <li key={p.n}>
               <button
                 type="button"
-                aria-pressed={on}
-                onMouseEnter={() => setActive(p.n)}
-                onMouseLeave={() => setActive(null)}
-                onFocus={() => setActive(p.n)}
-                onBlur={() => setActive(null)}
-                /* select, never toggle: hover and focus have usually selected it
-                   already, and a toggle would undo them on the same click */
-                onClick={() => setActive(p.n)}
+                aria-pressed={selected === p.n}
+                onMouseEnter={() => {
+                  if (quiet !== p.n) setPreview(p.n);
+                }}
+                onMouseLeave={() => {
+                  setPreview(null);
+                  setQuiet(null);
+                }}
+                /* click, Enter or Space selects; doing it again returns to the
+                   overview */
+                onClick={() => toggle(p.n)}
                 className={`grid w-full cursor-pointer grid-cols-[2rem_1fr] gap-3 border-l-2 py-3 pr-2 pl-4 text-left transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
                   on ? "border-brand bg-brand-muted/40" : "border-line"
                 }`}
