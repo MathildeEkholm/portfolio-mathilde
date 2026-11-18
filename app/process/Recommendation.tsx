@@ -2,47 +2,37 @@
 
 import { useState } from "react";
 import DocumentModal from "../components/DocumentModal";
+import { Arrow } from "../components/ProjectMedia";
 
 const excerpt =
   "Mathilde is well-organised and keeps a clear overview of her responsibilities. She communicates clearly, is a pleasure to work with and brings genuine enthusiasm to everything she takes on. She has a feel for visual and graphic work, and her contributions have aligned the visual consistency of our digital presence.";
 
+// The second, quieter quotation in the Approach page's Collaboration section:
+// same editorial treatment as the lead quote, smaller, with the full (redacted)
+// letter one click away. The writer is credited by role only, as on the letter.
 export default function Recommendation() {
   const [open, setOpen] = useState(false);
 
   return (
-    <figure className="rounded-2xl bg-surface-muted p-8 sm:p-10">
-      <span
-        aria-hidden="true"
-        className="block font-serif text-6xl leading-[0.6] text-brand/25"
-      >
-        &ldquo;
-      </span>
-      <blockquote className="mt-4 text-lg leading-relaxed text-ink-muted">
-        {excerpt}
+    <figure className="border-l-2 border-brand/30 pl-5 sm:pl-6">
+      <blockquote className="text-base leading-relaxed text-ink-muted sm:text-[1.05rem]">
+        <p>&ldquo;{excerpt}&rdquo;</p>
       </blockquote>
-      <figcaption className="mt-6 text-lg leading-relaxed text-ink-subtle">
-        Brand &amp; Marketing Manager at EMBACO Global A/S
-      </figcaption>
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        className="mt-8 inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-brand-muted/60 px-5 py-2.5 text-sm font-medium text-brand transition-colors hover:bg-brand-muted"
-      >
-        <svg
-          width="15"
-          height="15"
-          viewBox="0 0 16 16"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
+      <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 text-sm">
+        <span className="text-ink-subtle">
+          Brand &amp; Marketing Manager, EMBACO Global A/S
+        </span>
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          className="group inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-sm font-semibold text-ink-strong focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
         >
-          <path d="M9.5 1.5H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V5m-3.5-3.5L13 5M9.5 1.5V5H13M5.5 8.5h5M5.5 11h3" />
-        </svg>
-        View recommendation
-      </button>
+          <span className="underline decoration-brand decoration-2 underline-offset-[6px]">
+            Read the full letter
+          </span>
+          <Arrow className="text-brand transition-transform duration-300 group-hover:translate-x-1 group-focus-visible:translate-x-1 motion-reduce:transition-none" />
+        </button>
+      </figcaption>
 
       {open && (
         <DocumentModal
