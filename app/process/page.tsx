@@ -4,6 +4,7 @@ import SiteHeader from "../components/SiteHeader";
 import { Arrow } from "../components/ProjectMedia";
 import SystemsMap from "./SystemsMap";
 import Recommendation from "./Recommendation";
+import Quote from "./Quote";
 
 export const metadata = {
   title: "Approach — Mathilde Ekholm",
@@ -59,14 +60,16 @@ export default function Approach() {
           </div>
 
           {/* ═══════ 01 · introduction ═══════ */}
-          <div className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-12 md:items-end md:gap-6">
-            <div className="md:col-span-6">
+          {/* text and photo centred on each other; the photo takes slightly
+              more of the width so the headline doesn't outweigh it */}
+          <div className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-12 md:items-center md:gap-6">
+            <div className="md:col-span-5">
               <IndexLine number="01" label="Connecting the dots" />
-              <h1 className="mt-6 text-[clamp(2.25rem,4.6vw,3.5rem)] leading-[1.02] font-bold tracking-[-0.035em] text-ink-strong">
+              <h1 className="mt-6 text-[clamp(2rem,3.7vw,2.875rem)] leading-[1.05] font-bold tracking-[-0.03em] text-ink-strong">
                 I <span className="text-brand">connect the dots</span> between
                 people, systems and technology.
               </h1>
-              <p className="mt-6 max-w-md text-base leading-relaxed text-ink-muted">
+              <p className="mt-5 max-w-md text-base leading-relaxed text-ink-muted">
                 I design digital products by simplifying complex systems into
                 clear, usable experiences. Curiosity is where it starts: before
                 designing anything, I want to understand how things actually
@@ -75,15 +78,15 @@ export default function Approach() {
             </div>
 
             {/* the working photo, nudged past the column on the right */}
-            <figure className="md:col-span-6 md:mr-[-4%]">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
+            <figure className="md:col-span-7 md:mr-[-4%]">
+              <div className="relative aspect-[3/2] overflow-hidden rounded-xl">
                 <Image
                   src="/images/approach/techbbq-ia-presentation.jpg"
                   alt="Mathilde presenting the proposed information architecture, four main areas, to the team at TechBBQ"
                   fill
                   priority
-                  sizes="(min-width: 1024px) 520px, 100vw"
-                  className="object-cover object-[60%_center]"
+                  sizes="(min-width: 1024px) 600px, 100vw"
+                  className="object-cover object-[60%_58%]"
                 />
               </div>
               <Caption label="TechBBQ">Presenting the proposed information architecture</Caption>
@@ -91,7 +94,7 @@ export default function Approach() {
           </div>
 
           {/* ═══════ 02 · approach ═══════ */}
-          <div className="mt-28 sm:mt-32">
+          <div className="mt-24 sm:mt-28">
             <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
               <div className="md:col-span-5">
                 <IndexLine number="02" label="My approach" />
@@ -119,56 +122,41 @@ export default function Approach() {
           </div>
 
           {/* ═══════ 03 · collaboration ═══════ */}
-          <div className="mt-28 grid grid-cols-1 gap-8 sm:mt-32 md:grid-cols-12 md:gap-6">
-            <div className="md:col-span-4">
-              <IndexLine number="03" label="Collaboration" />
-              <h2 className="mt-5 text-[clamp(1.75rem,3.2vw,2.5rem)] leading-[1.05] font-bold tracking-[-0.03em] text-ink-strong">
-                From research to something real
-              </h2>
-              <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-subtle">
+          <div className="mt-24 sm:mt-28">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-12 md:gap-6">
+              <div className="md:col-span-5">
+                <IndexLine number="03" label="Collaboration" />
+                <h2 className="mt-5 text-[clamp(1.75rem,3.2vw,2.5rem)] leading-[1.05] font-bold tracking-[-0.03em] text-ink-strong">
+                  From research to something real
+                </h2>
+              </div>
+              <p className="max-w-md text-sm leading-relaxed text-ink-subtle md:col-span-6 md:col-start-7 md:self-end">
                 I listen, involve the people around the problem, and turn what
                 I learn into something a team can build on.
               </p>
             </div>
 
-            {/* the quotation carries the section on its own: no card, no photo */}
-            <figure className="relative md:col-span-8 md:pt-10">
-              <span
-                aria-hidden
-                className="absolute -top-2 -left-1 text-[5.5rem] leading-none font-bold text-brand/25 select-none md:top-2"
-              >
-                &ldquo;
-              </span>
-              <blockquote className="relative pt-10 text-[clamp(1.25rem,2.1vw,1.6rem)] leading-[1.4] font-medium tracking-[-0.01em] text-ink-strong md:pt-8">
-                <p>
-                  She took the project from research to a tested prototype,
-                  working independently and in a structured, research-driven
-                  way. She brought clarity and a strong user-focused perspective
-                  to the process, leaving the team with a solid prototype, a
-                  clear MVP and a roadmap for the next steps.
-                </p>
-              </blockquote>
-              <figcaption className="mt-6 flex items-center gap-3 text-sm">
-                <span aria-hidden className="h-px w-[30px] bg-brand" />
-                <span>
-                  <span className="font-semibold text-ink-strong">Rune L. Søndergaard</span>
-                  <span className="block text-ink-subtle">
-                    Senior Marketing Manager &amp; Content Strategist, TechBBQ
-                  </span>
-                </span>
-              </figcaption>
-            </figure>
-
-            {/* a second voice, quieter and offset right, so the two quotes read
-                as a pair rather than a stack of testimonial cards */}
-            <div className="md:col-span-7 md:col-start-6 md:mt-6">
-              <Recommendation />
+            {/* two perspectives at equal weight: same type, same scale, split
+                by a fine rule rather than set in cards */}
+            <div className="mt-10 grid grid-cols-1 divide-y divide-line border-t border-ink-strong/80 md:grid-cols-2 md:divide-x md:divide-y-0">
+              <div className="py-8 md:pr-10">
+                <Quote
+                  text="She took the project from research to a tested prototype, working independently and in a structured, research-driven way. She brought clarity and a strong user-focused perspective to the process, leaving the team with a solid prototype, a clear MVP and a roadmap for the next steps."
+                  who="Rune L. Søndergaard"
+                  where="Senior Marketing Manager & Content Strategist, TechBBQ"
+                />
+              </div>
+              <div className="py-8 md:pl-10">
+                <Recommendation />
+              </div>
             </div>
           </div>
 
           {/* ═══════ 04 · beyond the screen ═══════ */}
-          <div className="mt-28 grid grid-cols-1 gap-10 sm:mt-32 md:grid-cols-12 md:gap-6">
-            <div className="md:col-span-4 md:self-center">
+          {/* text and photographs share one block: the text is vertically
+              centred on the pair, which now starts right beside it */}
+          <div className="mt-24 grid grid-cols-1 gap-10 sm:mt-28 md:grid-cols-12 md:items-center md:gap-6">
+            <div className="md:col-span-4">
               <IndexLine number="04" label="Beyond the screen" />
               <h2 className="mt-5 text-[clamp(1.5rem,2.6vw,2rem)] leading-[1.1] font-bold tracking-[-0.025em] text-ink-strong">
                 Creativity doesn&apos;t stop at the screen.
@@ -184,7 +172,7 @@ export default function Approach() {
 
             {/* two moments of one painting, staggered: the process sits higher
                 and smaller, the result lower and larger */}
-            <div className="flex items-start gap-4 md:col-span-7 md:col-start-6 sm:gap-6">
+            <div className="flex items-start gap-4 sm:gap-5 md:col-span-8 md:col-start-5 md:pl-6">
               <figure className="w-[42%]">
                 <div className="relative aspect-[3/4] overflow-hidden rounded-xl">
                   <Image
@@ -197,7 +185,7 @@ export default function Approach() {
                 </div>
                 <Caption label="In progress">The eyes first</Caption>
               </figure>
-              <figure className="mt-16 w-[52%] sm:mt-24">
+              <figure className="mt-12 w-[50%] sm:mt-16">
                 <div className="relative aspect-[3/4] overflow-hidden rounded-xl">
                   <Image
                     src="/images/approach/painting-finished.jpg"

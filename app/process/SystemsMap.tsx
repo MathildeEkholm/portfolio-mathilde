@@ -82,13 +82,26 @@ export default function SystemsMap() {
     : { part: 13, finding: 12, core: 13, badge: 11 };
 
   // full strength when nothing is chosen; otherwise the chosen layer leads
+  // and the others step well back
   const layer = (n: number) =>
     `transition-opacity duration-300 motion-reduce:transition-none ${
-      active === null || active === n ? "opacity-100" : "opacity-20"
+      active === null || active === n ? "opacity-100" : "opacity-15"
     }`;
+  const on = (n: number) => active === n;
+  const ease = "transition-all duration-300 motion-reduce:transition-none";
 
   const outer = parts.map((p) => at(R_OUTER, p.deg));
   const middle = findings.map((f) => at(R_MIDDLE, f.deg));
+
+  // The three numbers sit on one radial "spine", from the outer ring through
+  // the band to the core, so 1-2-3 read as layers of one system and match the
+  // numbered key beside the drawing.
+  const SPINE = -115;
+  const spine = [
+    { n: 1, ...at(R_OUTER, SPINE) },
+    { n: 2, ...at(R_MIDDLE + 26, SPINE) },
+    { n: 3, ...at(R_CORE, SPINE) },
+  ];
 
   return (
     <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-12 md:gap-6">
@@ -108,20 +121,21 @@ export default function SystemsMap() {
                 y1={outer[p].y}
                 x2={middle[f].x}
                 y2={middle[f].y}
-                className="stroke-brand/40"
-                strokeWidth={1}
+                className={`${ease} ${on(2) ? "stroke-brand/80" : "stroke-brand/40"}`}
+                strokeWidth={on(2) ? 1.5 : 1}
               />
             ))}
             {findings.map((f, i) => {
-              // At compact sizes the two upper labels would meet in the
-              // middle, so they point outward instead of inward.
-              const out = compact && i < 2;
+              // The two upper labels point outward, away from the core: inward
+              // they would meet in the middle on phones and sit under the
+              // numbered spine on desktop.
+              const out = i < 2;
               const anchor = out ? (i === 0 ? "end" : "start") : f.anchor;
               const dx = out ? (i === 0 ? -10 : 10) : f.dx;
               const dy = out ? -8 : f.dy;
               return (
               <g key={f.label}>
-                <circle cx={middle[i].x} cy={middle[i].y} r={4} className="fill-brand" />
+                <circle cx={middle[i].x} cy={middle[i].y} r={on(2) ? 5.5 : 4} className={`fill-brand ${ease}`} />
                 <text
                   x={middle[i].x + dx}
                   y={middle[i].y + dy}
@@ -134,18 +148,27 @@ export default function SystemsMap() {
               </g>
               );
             })}
-            <circle cx={at(R_MIDDLE + 26, -165).x} cy={at(R_MIDDLE + 26, -165).y} r={10} className="fill-surface stroke-brand" />
-            <text x={at(R_MIDDLE + 26, -165).x} y={at(R_MIDDLE + 26, -165).y + 4} textAnchor="middle" className="fill-brand font-semibold" style={{ fontSize: size.badge }}>
-              2
-            </text>
           </g>
 
           {/* 1 · understand the system: the outer ring and its parts */}
           <g className={layer(1)} onMouseEnter={() => setActive(1)} onMouseLeave={() => setActive(null)}>
-            <circle cx={C} cy={C} r={R_OUTER} className="fill-none stroke-ink-strong/30" strokeDasharray="3 5" />
+            <circle
+              cx={C}
+              cy={C}
+              r={R_OUTER}
+              className={`fill-none ${ease} ${on(1) ? "stroke-brand" : "stroke-ink-strong/30"}`}
+              strokeWidth={on(1) ? 1.5 : 1}
+              strokeDasharray={on(1) ? undefined : "3 5"}
+            />
             {parts.map((p, i) => (
               <g key={p.label}>
-                <circle cx={outer[i].x} cy={outer[i].y} r={6} className="fill-surface stroke-ink-strong" strokeWidth={1.5} />
+                <circle
+                  cx={outer[i].x}
+                  cy={outer[i].y}
+                  r={6}
+                  className={`${ease} ${on(1) ? "fill-brand-muted stroke-brand" : "fill-surface stroke-ink-strong"}`}
+                  strokeWidth={1.5}
+                />
                 <text
                   x={outer[i].x + p.dx}
                   y={outer[i].y + p.dy}
@@ -157,14 +180,18 @@ export default function SystemsMap() {
                 </text>
               </g>
             ))}
-            <circle cx={at(R_OUTER, -128).x} cy={at(R_OUTER, -128).y} r={10} className="fill-surface stroke-brand" />
-            <text x={at(R_OUTER, -128).x} y={at(R_OUTER, -128).y + 4} textAnchor="middle" className="fill-brand font-semibold" style={{ fontSize: size.badge }}>
-              1
-            </text>
           </g>
 
           {/* 3 · make it tangible: the solid core everything feeds */}
           <g className={layer(3)} onMouseEnter={() => setActive(3)} onMouseLeave={() => setActive(null)}>
+            {/* a halo marks the core when it is the chosen layer */}
+            <circle
+              cx={C}
+              cy={C}
+              r={R_CORE + 8}
+              className={`fill-none stroke-brand ${ease} ${on(3) ? "opacity-100" : "opacity-0"}`}
+              strokeWidth={1.5}
+            />
             <circle cx={C} cy={C} r={R_CORE} className="fill-brand" />
             <text x={C} y={C - 2} textAnchor="middle" className="fill-surface font-semibold" style={{ fontSize: size.core }}>
               Make it
@@ -172,9 +199,43 @@ export default function SystemsMap() {
             <text x={C} y={C + size.core + 4} textAnchor="middle" className="fill-surface font-semibold" style={{ fontSize: size.core }}>
               tangible
             </text>
-            <text x={C} y={C - size.core - 11} textAnchor="middle" className="fill-surface/80 font-semibold" style={{ fontSize: size.badge - 1 }}>
-              3
-            </text>
+          </g>
+
+          {/* the numbered spine, always at full strength: it is the legend's
+              anchor in the drawing, and the chosen number fills in */}
+          <g>
+            <line
+              x1={spine[0].x}
+              y1={spine[0].y}
+              x2={spine[2].x}
+              y2={spine[2].y}
+              className="stroke-brand/50"
+              strokeDasharray="2 4"
+            />
+            {spine.map((s) => (
+              <g
+                key={s.n}
+                onMouseEnter={() => setActive(s.n)}
+                onMouseLeave={() => setActive(null)}
+              >
+                <circle
+                  cx={s.x}
+                  cy={s.y}
+                  r={size.badge}
+                  className={`${ease} ${on(s.n) ? "fill-brand stroke-brand" : "fill-surface stroke-brand"}`}
+                  strokeWidth={1.5}
+                />
+                <text
+                  x={s.x}
+                  y={s.y + size.badge * 0.36}
+                  textAnchor="middle"
+                  className={`font-semibold ${ease} ${on(s.n) ? "fill-surface" : "fill-brand"}`}
+                  style={{ fontSize: size.badge }}
+                >
+                  {s.n}
+                </text>
+              </g>
+            ))}
           </g>
         </svg>
       </div>
@@ -199,7 +260,15 @@ export default function SystemsMap() {
                   on ? "border-brand bg-brand-muted/40" : "border-line"
                 }`}
               >
-                <span className="pt-0.5 text-xs font-semibold text-brand tabular-nums">0{p.n}</span>
+                {/* the same numbered badge as on the drawing's spine */}
+                <span
+                  aria-hidden
+                  className={`mt-0.5 flex h-6 w-6 items-center justify-center rounded-full border-[1.5px] border-brand text-[11px] font-semibold tabular-nums transition-colors duration-300 motion-reduce:transition-none ${
+                    on ? "bg-brand text-surface" : "text-brand"
+                  }`}
+                >
+                  {p.n}
+                </span>
                 <span>
                   <span className="block text-base font-semibold text-ink-strong">{p.title}</span>
                   <span className="mt-1 block text-sm leading-relaxed text-ink-muted">{p.body}</span>
