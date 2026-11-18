@@ -15,14 +15,17 @@ const useCompact = () =>
   useSyncExternalStore(subscribe, () => window.matchMedia(COMPACT).matches, () => false);
 
 /*
- * Three interconnected perspectives, drawn as concentric layers rather than a
- * sequence of steps: the system around the edge, the connections between its
- * parts in the middle, and what gets made at the centre.
+ * Three perspectives on one interconnected system, drawn as concentric layers
+ * rather than a sequence of steps: the system's parts around the edge, what
+ * connecting them reveals in the band, and what gets made at the core. Threads
+ * (parts to findings) and spokes (findings to the core) wire every layer to its
+ * neighbours, and they never fade.
  *
  * Everything is labelled and visible by default, so the map reads without any
- * interaction. Hovering, tapping or tabbing to a perspective in the list
- * (or hovering its layer) brings that layer forward and quiets the others.
- * The list is the accessible version; the drawing is decorative.
+ * interaction. Choosing a perspective in the list (or hovering its layer)
+ * brings that layer forward together with the connections it shares; layers
+ * next to it stay fairly present, the far one steps back further, but nothing
+ * disappears. The list is the accessible version; the drawing is decorative.
  */
 
 const perspectives = [
@@ -65,7 +68,8 @@ const parts = [
 const findings = [
   { label: "Relationships", deg: -140, anchor: "start" as const, dx: 10, dy: 14 },
   { label: "Patterns", deg: -40, anchor: "end" as const, dx: -10, dy: 14 },
-  { label: "Tensions", deg: 90, anchor: "middle" as const, dx: 0, dy: -12 },
+  /* below and to the right of its marker, clear of the threads and its spoke */
+  { label: "Tensions", deg: 90, anchor: "start" as const, dx: 10, dy: 18 },
 ];
 
 /* which part feeds which finding: the dots being connected */
@@ -78,30 +82,33 @@ export default function SystemsMap() {
   const compact = useCompact();
   // label sizes in drawing units; compact sizes offset the narrower render
   const size = compact
-    ? { part: 20, finding: 19, core: 17, badge: 14 }
-    : { part: 13, finding: 12, core: 13, badge: 11 };
+    ? { part: 20, finding: 19, core: 17 }
+    : { part: 13, finding: 12, core: 13 };
 
-  // full strength when nothing is chosen; otherwise the chosen layer leads
-  // and the others step well back
-  const layer = (n: number) =>
-    `transition-opacity duration-300 motion-reduce:transition-none ${
-      active === null || active === n ? "opacity-100" : "opacity-15"
-    }`;
+  // Nothing chosen: everything at full strength. Otherwise the chosen layer
+  // leads, its neighbour stays fairly present and the far layer steps back,
+  // so the whole system stays recognisable in every state. (Layers 1 and 3
+  // only meet through 2, which neighbours both.)
+  const layer = (n: number) => {
+    const level =
+      active === null || active === n
+        ? "opacity-100"
+        : Math.abs(active - n) === 1
+          ? "opacity-70"
+          : "opacity-45";
+    return `transition-opacity duration-300 motion-reduce:transition-none ${level}`;
+  };
   const on = (n: number) => active === n;
   const ease = "transition-all duration-300 motion-reduce:transition-none";
 
+  // threads belong to the outer ring and the band, spokes to the band and the
+  // core: each perspective lights the connections it shares with its neighbours
+  const threadsLit = active === 1 || active === 2;
+  const spokesLit = active === 2 || active === 3;
+
   const outer = parts.map((p) => at(R_OUTER, p.deg));
   const middle = findings.map((f) => at(R_MIDDLE, f.deg));
-
-  // The three numbers sit on one radial "spine", from the outer ring through
-  // the band to the core, so 1-2-3 read as layers of one system and match the
-  // numbered key beside the drawing.
-  const SPINE = -115;
-  const spine = [
-    { n: 1, ...at(R_OUTER, SPINE) },
-    { n: 2, ...at(R_MIDDLE + 26, SPINE) },
-    { n: 3, ...at(R_CORE, SPINE) },
-  ];
+  const coreEdge = findings.map((f) => at(R_CORE + 3, f.deg));
 
   return (
     <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-12 md:gap-6">
@@ -111,24 +118,44 @@ export default function SystemsMap() {
           className="mx-auto h-auto w-full max-w-[520px]"
           aria-hidden="true"
         >
-          {/* 2 · connect the dots: the band, the threads and what they reveal */}
+          {/* 2 · the band, drawn first so the connections sit on top of it */}
           <g className={layer(2)} onMouseEnter={() => setActive(2)} onMouseLeave={() => setActive(null)}>
             <circle cx={C} cy={C} r={R_MIDDLE + 26} className="fill-brand-muted/50" />
+          </g>
+
+          {/* the system's wiring: never faded, lit where the chosen
+              perspective reaches into its neighbours */}
+          <g>
             {threads.map(([p, f]) => (
               <line
-                key={`${p}-${f}`}
+                key={`t-${p}-${f}`}
                 x1={outer[p].x}
                 y1={outer[p].y}
                 x2={middle[f].x}
                 y2={middle[f].y}
-                className={`${ease} ${on(2) ? "stroke-brand/80" : "stroke-brand/40"}`}
-                strokeWidth={on(2) ? 1.5 : 1}
+                className={`${ease} ${threadsLit ? "stroke-brand/80" : "stroke-brand/35"}`}
+                strokeWidth={threadsLit ? 1.5 : 1}
               />
             ))}
+            {findings.map((f, i) => (
+              <line
+                key={`s-${f.label}`}
+                x1={middle[i].x}
+                y1={middle[i].y}
+                x2={coreEdge[i].x}
+                y2={coreEdge[i].y}
+                className={`${ease} ${spokesLit ? "stroke-brand/80" : "stroke-brand/35"}`}
+                strokeWidth={spokesLit ? 1.5 : 1}
+                strokeDasharray="3 3"
+              />
+            ))}
+          </g>
+
+          {/* 2 · connect the dots: what connecting the parts reveals */}
+          <g className={layer(2)} onMouseEnter={() => setActive(2)} onMouseLeave={() => setActive(null)}>
             {findings.map((f, i) => {
-              // The two upper labels point outward, away from the core: inward
-              // they would meet in the middle on phones and sit under the
-              // numbered spine on desktop.
+              // The two upper labels point outward, away from the core and its
+              // spokes; inward they would meet in the middle on phones.
               const out = i < 2;
               const anchor = out ? (i === 0 ? "end" : "start") : f.anchor;
               const dx = out ? (i === 0 ? -10 : 10) : f.dx;
@@ -200,43 +227,6 @@ export default function SystemsMap() {
               tangible
             </text>
           </g>
-
-          {/* the numbered spine, always at full strength: it is the legend's
-              anchor in the drawing, and the chosen number fills in */}
-          <g>
-            <line
-              x1={spine[0].x}
-              y1={spine[0].y}
-              x2={spine[2].x}
-              y2={spine[2].y}
-              className="stroke-brand/50"
-              strokeDasharray="2 4"
-            />
-            {spine.map((s) => (
-              <g
-                key={s.n}
-                onMouseEnter={() => setActive(s.n)}
-                onMouseLeave={() => setActive(null)}
-              >
-                <circle
-                  cx={s.x}
-                  cy={s.y}
-                  r={size.badge}
-                  className={`${ease} ${on(s.n) ? "fill-brand stroke-brand" : "fill-surface stroke-brand"}`}
-                  strokeWidth={1.5}
-                />
-                <text
-                  x={s.x}
-                  y={s.y + size.badge * 0.36}
-                  textAnchor="middle"
-                  className={`font-semibold ${ease} ${on(s.n) ? "fill-surface" : "fill-brand"}`}
-                  style={{ fontSize: size.badge }}
-                >
-                  {s.n}
-                </text>
-              </g>
-            ))}
-          </g>
         </svg>
       </div>
 
@@ -260,7 +250,7 @@ export default function SystemsMap() {
                   on ? "border-brand bg-brand-muted/40" : "border-line"
                 }`}
               >
-                {/* the same numbered badge as on the drawing's spine */}
+                {/* the numbering lives here, in the navigation, not in the drawing */}
                 <span
                   aria-hidden
                   className={`mt-0.5 flex h-6 w-6 items-center justify-center rounded-full border-[1.5px] border-brand text-[11px] font-semibold tabular-nums transition-colors duration-300 motion-reduce:transition-none ${
