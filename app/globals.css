@@ -14,6 +14,18 @@
   --line: rgba(0, 0, 0, 0.1);
   --line-soft: rgba(0, 0, 0, 0.05);
   --glass: rgba(255, 255, 255, 0.55);
+  /* the floating nav sits over imagery, so it needs more body than --glass */
+  --nav-glass: rgba(255, 255, 255, 0.86);
+  /* TechBBQ's brand orange (#f58022), darkened until it reads on our light
+     surfaces: --bbq passes 4.5:1 for small text, --bbq-display 3:1 for large */
+  --bbq: #b8500d;
+  --bbq-display: #d4570f;
+  /* GreenMobility's app green (#3ea635, sampled from its screens), darkened the
+     same way: --gm passes 4.5:1 for small text, --gm-display 3:1 for large */
+  --gm: #2d7f27;
+  --gm-display: #379a2f;
+  /* near-black for project headings that carry their own accent colour */
+  --ink-strong: #191919;
   /* availability signal, deliberately a true green rather than brand teal */
   --signal: #16a34a;
   --signal-bg: #dcfce7;
@@ -36,12 +48,37 @@
   --line: rgba(255, 255, 255, 0.14);
   --line-soft: rgba(255, 255, 255, 0.08);
   --glass: rgba(18, 29, 28, 0.55);
+  --nav-glass: rgba(14, 23, 22, 0.86);
+  --bbq: #f59a52;
+  --bbq-display: #ff8a3d;
+  --gm: #6fcf63;
+  --gm-display: #5cc451;
+  --ink-strong: #f1f5f4;
   --signal: #4ade80;
   --signal-bg: rgba(74, 222, 128, 0.14);
   --signal-fg: #86efac;
   --signal-glow: rgba(74, 222, 128, 0.22);
   --cta-bg: rgba(108, 197, 189, 0.16);
   --cta-fg: #9fe0d6;
+}
+
+/* used by the Digital Playground exploration's project panel. Movement only,
+   never opacity: if the animation is paused or throttled, the text must still
+   be fully visible. */
+@keyframes pg-fade {
+  from {
+    transform: translateY(10px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* used by the Bold exploration's discipline ticker; two copies, so -50% loops */
+@keyframes bold-ticker {
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 @theme inline {
@@ -56,6 +93,12 @@
   --color-line: var(--line);
   --color-line-soft: var(--line-soft);
   --color-glass: var(--glass);
+  --color-nav-glass: var(--nav-glass);
+  --color-bbq: var(--bbq);
+  --color-bbq-display: var(--bbq-display);
+  --color-gm: var(--gm);
+  --color-gm-display: var(--gm-display);
+  --color-ink-strong: var(--ink-strong);
   --color-signal: var(--signal);
   --color-signal-bg: var(--signal-bg);
   --color-signal-fg: var(--signal-fg);

@@ -43,7 +43,7 @@ export default function SiteHeader() {
   // Shared glass treatment, faded in once the page starts scrolling.
   const glass = `transition-all duration-300 ${
     scrolled
-      ? "bg-glass shadow-lg shadow-black/5 ring-1 ring-line-soft backdrop-blur-[2px] backdrop-saturate-150"
+      ? "bg-nav-glass shadow-lg shadow-black/5 ring-1 ring-line backdrop-blur-xl backdrop-saturate-150"
       : "bg-transparent shadow-none ring-0 ring-transparent backdrop-blur-0"
   }`;
 
@@ -162,7 +162,7 @@ export default function SiteHeader() {
         </button>
 
         {menuOpen && (
-          <div className="absolute left-5 right-5 top-full z-50 mt-3 rounded-2xl bg-glass p-2 shadow-lg shadow-black/10 ring-1 ring-line-soft backdrop-blur-xl backdrop-saturate-150 sm:left-8 sm:right-8">
+          <div className="absolute left-5 right-5 top-full z-50 mt-3 rounded-2xl bg-nav-glass p-2 shadow-lg shadow-black/10 ring-1 ring-line-soft backdrop-blur-xl backdrop-saturate-150 sm:left-8 sm:right-8">
             <nav>
               <ul className="flex flex-col gap-1">
                 {navLinks.map((link) => (
