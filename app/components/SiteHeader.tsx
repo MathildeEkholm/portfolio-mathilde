@@ -4,21 +4,20 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import ThemeToggle from "./ThemeToggle";
-import DocumentModal from "./DocumentModal";
-import ContactModal from "./ContactModal";
 import Logo from "./Logo";
 
+// Contact is a page now; the old Contact and Resume overlays are retired and
+// the resume PDF is downloaded from /contact.
 const navLinks = [
   { label: "Overview", href: "/" },
   { label: "Projects", href: "/projects" },
   { label: "Approach", href: "/process" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export default function SiteHeader() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
-  const [resumeOpen, setResumeOpen] = useState(false);
-  const [contactOpen, setContactOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -88,24 +87,6 @@ export default function SiteHeader() {
                 </Link>
               </li>
             ))}
-            <li>
-              <button
-                type="button"
-                onClick={() => setContactOpen(true)}
-                className={`${itemBase} cursor-pointer text-brand hover:bg-brand-muted/50`}
-              >
-                Contact
-              </button>
-            </li>
-            <li>
-              <button
-                type="button"
-                onClick={() => setResumeOpen(true)}
-                className={`${itemBase} cursor-pointer text-brand hover:bg-brand-muted/50`}
-              >
-                Resume
-              </button>
-            </li>
           </ul>
         </nav>
 
@@ -181,30 +162,6 @@ export default function SiteHeader() {
                     </Link>
                   </li>
                 ))}
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setMenuOpen(false);
-                      setContactOpen(true);
-                    }}
-                    className="block w-full cursor-pointer rounded-xl px-4 py-2.5 text-left text-sm font-semibold text-brand transition-colors duration-200 hover:bg-brand-muted/50"
-                  >
-                    Contact
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setMenuOpen(false);
-                      setResumeOpen(true);
-                    }}
-                    className="block w-full cursor-pointer rounded-xl px-4 py-2.5 text-left text-sm font-semibold text-brand transition-colors duration-200 hover:bg-brand-muted/50"
-                  >
-                    Resume
-                  </button>
-                </li>
               </ul>
             </nav>
             <div className="mt-1 border-t border-line-soft pt-1">
@@ -213,19 +170,6 @@ export default function SiteHeader() {
           </div>
         )}
       </div>
-
-      {contactOpen && <ContactModal onClose={() => setContactOpen(false)} />}
-
-      {resumeOpen && (
-        <DocumentModal
-          imageSrc="/documents/resume.png"
-          imageWidth={1696}
-          imageHeight={2400}
-          pdfSrc="/documents/mathilde-ekholm-resume.pdf"
-          alt="Resume of Mathilde Ekholm, Product Designer"
-          onClose={() => setResumeOpen(false)}
-        />
-      )}
     </header>
   );
 }
