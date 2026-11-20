@@ -14,7 +14,7 @@ const designDecisions = [
   {
     title: "Training tab",
     description:
-      "Emphasizes coach relationship and upcoming sessions (from research showing coach-guided users value structure)",
+      "Emphasises coach relationship and upcoming sessions (from research showing coach-guided users value structure)",
   },
   {
     title: "Activity tab",
@@ -29,7 +29,7 @@ const designDecisions = [
   {
     title: "Challenges tab",
     description:
-      "Emphasizes competitive and collaborative features (challenge-based motivation differs from solo training)",
+      "Emphasises competitive and collaborative features (challenge-based motivation differs from solo training)",
   },
 ];
 
@@ -48,7 +48,7 @@ export default function StravaCaseStudy() {
               Making Training Personal
             </h1>
             <p className="mt-6 text-lg text-ink-muted">
-              A redesigned Strava experience that prioritizes clarity and
+              A redesigned Strava experience that prioritises clarity and
               relevance over feature density.
             </p>
           </div>
@@ -67,7 +67,7 @@ export default function StravaCaseStudy() {
                 The Original Challenge
               </h3>
               <p className="mt-4 text-lg leading-relaxed text-ink-muted">
-                Strava&apos;s standardized interface doesn&apos;t reflect how
+                Strava&apos;s standardised interface doesn&apos;t reflect how
                 different users engage with fitness. Users have varying
                 motivations, some are coach-guided athletes, others are
                 competitive, solo achievement trackers, or socially motivated.
@@ -80,7 +80,7 @@ export default function StravaCaseStudy() {
               <p className="mt-4 text-lg leading-relaxed text-ink-muted">
                 Through my bachelor project, I conducted co-design research with
                 interviews and workshops. Participants shaped their own fitness
-                tracking experience, and the insights became three personalized
+                tracking experience, and the insights became three personalised
                 design concepts for different user archetypes.
               </p>
             </div>
@@ -89,9 +89,9 @@ export default function StravaCaseStudy() {
                 The Personal Touch
               </h3>
               <p className="mt-4 text-lg leading-relaxed text-ink-muted">
-                Personalization research revealed powerful insights, but real
+                Personalisation research revealed powerful insights, but real
                 products must serve many users without fragmenting the
-                experience. I synthesized the findings into one unified
+                experience. I synthesised the findings into one unified
                 interface built on clear hierarchy and navigation.
               </p>
             </div>
@@ -129,7 +129,7 @@ export default function StravaCaseStudy() {
               The Original Challenge
             </h3>
             <p className="mt-4 text-lg leading-relaxed text-ink-muted">
-              Fitness tracking apps like Strava rely on standardized interfaces
+              Fitness tracking apps like Strava rely on standardised interfaces
               that fail to accommodate the diversity of individual users. While
               users engage for motivation and self-improvement, their needs and
               relationships to data vary significantly, creating a gap between
@@ -146,12 +146,12 @@ export default function StravaCaseStudy() {
                 Using co-design methods, interviews, and workshops, participants
                 designed their own fitness tracking experience using print-outs,
                 paper, and pencils. These insights were translated into three
-                personalized concepts reflecting different values, motivations,
+                personalised concepts reflecting different values, motivations,
                 and preferences.
               </p>
               <p className="mt-4 text-lg leading-relaxed text-ink-muted">
                 The main challenge was designing for individuality rather than
-                generalization. Instead of creating one &ldquo;optimal&rdquo;
+                generalisation. Instead of creating one &ldquo;optimal&rdquo;
                 solution, the project explored multiple parallel designs to
                 reflect the diversity of user needs.
               </p>
@@ -175,25 +175,25 @@ export default function StravaCaseStudy() {
             <figure className="md:order-first">
               <Image
                 src="/images/strava/personalized-concept.png"
-                alt="Personalized concept redesign"
+                alt="Personalised concept redesign"
                 width={1200}
                 height={1200}
                 sizes="(max-width: 768px) 100vw, 460px"
                 className="h-auto w-full rounded-2xl"
               />
               <figcaption className="mt-4 text-sm text-ink-subtle">
-                Personalized redesign concept developed with one of the research
+                Personalised redesign concept developed with one of the research
                 participants
               </figcaption>
             </figure>
             <div>
               <h3 className="text-xl font-semibold text-brand">
-                Solution: Personalized Concepts
+                Solution: Personalised Concepts
               </h3>
               <p className="mt-4 text-lg leading-relaxed text-ink-muted">
-                The solution consists of three personalized UI concepts designed
-                to reflect different user needs, motivations, and behaviors.
-                Rather than a single standardized interface, each concept
+                The solution consists of three personalised UI concepts designed
+                to reflect different user needs, motivations, and behaviours.
+                Rather than a single standardised interface, each concept
                 improves clarity and relevance by aligning the interface with
                 the user&apos;s personal goals and preferences.
               </p>
@@ -217,7 +217,7 @@ export default function StravaCaseStudy() {
                 <span className="mt-2 h-2 w-2 flex-shrink-0 rounded-full bg-brand" />
                 <p className="text-lg leading-relaxed text-ink-muted">
                   <span className="font-medium text-ink">Product Impact:</span>{" "}
-                  With the new design, I explored how the personalized concepts
+                  With the new design, I explored how the personalised concepts
                   can be integrated into one cohesive experience. Further
                   validation would test how well that direction holds up in real
                   use.

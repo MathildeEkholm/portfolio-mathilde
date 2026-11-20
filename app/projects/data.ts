@@ -46,20 +46,18 @@ export const projects: Record<string, Project> = {
     category: "Product Design",
     year: "2024",
     description:
-      "A redesigned Strava experience that prioritizes clarity and relevance over feature density",
+      "A redesigned Strava experience that prioritises clarity and relevance over feature density",
     featured: true,
     overview:
       "A comprehensive redesign of a digital product through collaborative user research and co-design methodology. This project demonstrates how involving users throughout the design process leads to more intuitive and effective interfaces.",
     problem:
-      "The original product was difficult to navigate, with unclear information hierarchy and a lack of personalization features. Users struggled to find relevant content and felt the interface didn't meet their individual needs.",
+      "The original product was difficult to navigate, with unclear information hierarchy and a lack of personalisation features. Users struggled to find relevant content and felt the interface didn't meet their individual needs.",
     solution:
-      "I conducted extensive user interviews and co-design sessions to understand user mental models and preferences. This collaborative approach led to a complete redesign that prioritized personalization, clear navigation, and intuitive user flows.",
-    results: [
-      "40% improvement in user satisfaction scores",
-      "35% reduction in support tickets",
-      "50% increase in feature adoption",
-      "Successfully onboarded 15+ research participants",
-    ],
+      "I conducted extensive user interviews and co-design sessions to understand user mental models and preferences. This collaborative approach led to a complete redesign that prioritised personalisation, clear navigation, and intuitive user flows.",
+    // Placeholder figures (satisfaction, support tickets, adoption) were removed:
+    // nothing in the case study supports them. Add real outcomes here if any
+    // are documented; the Strava page itself does not render this list.
+    results: [],
     image: "/images/strava/codesign-workshop.png",
     cover: "/images/strava/01-training.png",
     coverDevice: "phone",
@@ -72,7 +70,7 @@ export const projects: Record<string, Project> = {
       {
         title: "Co-Design Sessions",
         description:
-          "Held participatory design workshops where users directly contributed to wireframe design and feature prioritization.",
+          "Held participatory design workshops where users directly contributed to wireframe design and feature prioritisation.",
       },
       {
         title: "Prototyping & Iteration",
@@ -89,11 +87,11 @@ export const projects: Record<string, Project> = {
   },
   "3": {
     id: 3,
-    title: "Designing AI for Organizational Sensemaking",
+    title: "Designing AI for Organisational Sensemaking",
     category: "AI & Product Design",
     year: "2026",
     description:
-      "A conceptual AI-powered workspace exploring how AI can facilitate organizational sensemaking",
+      "A conceptual AI-powered workspace exploring how AI can facilitate organisational sensemaking",
     featured: true,
     question:
       "How might AI help teams build shared understanding instead of simply generating answers?",
@@ -132,15 +130,15 @@ export const projects: Record<string, Project> = {
       },
     ],
     overview:
-      "LOOM is a conceptual AI-powered workspace designed to support organizational sensemaking rather than information retrieval. It explores how AI can augment human interpretation while preserving uncertainty, context and collaboration.",
+      "LOOM is a conceptual AI-powered workspace designed to support organisational sensemaking rather than information retrieval. It explores how AI can augment human interpretation while preserving uncertainty, context and collaboration.",
     problem:
-      "Customer feedback, retrospectives, Slack conversations and research sit in different places, and AI tools summarize them without showing how relationships and perspectives shape a decision. They optimize for certainty, which is the wrong instinct for problems that are genuinely ambiguous.",
+      "Customer feedback, retrospectives, Slack conversations and research sit in different places, and AI tools summarise them without showing how relationships and perspectives shape a decision. They optimise for certainty, which is the wrong instinct for problems that are genuinely ambiguous.",
     solution:
-      "Instead of a dashboard, LOOM visualizes knowledge as a network of relationships: observations connect to emerging signals, and perspectives supply the context teams need to interpret them together. I designed it with AI as a collaborator, using Figma Make and AI-assisted exploration for the visual language, which put me in the same relationship to AI that the product proposes: a partner in interpretation rather than a source of answers.",
+      "Instead of a dashboard, LOOM visualises knowledge as a network of relationships: observations connect to emerging signals, and perspectives supply the context teams need to interpret them together. I designed it with AI as a collaborator, using Figma Make and AI-assisted exploration for the visual language, which put me in the same relationship to AI that the product proposes: a partner in interpretation rather than a source of answers.",
     results: [
-      "A relationship-centered interaction model where the network itself becomes the primary interface",
+      "A relationship-centred interaction model where the network itself becomes the primary interface",
       "The LOOM Design Language, a visual grammar built from primitive elements that unifies branding, interface and interaction",
-      "A concept in which uncertainty, multiple perspectives and organizational relationships are first-class design elements rather than problems to eliminate",
+      "A concept in which uncertainty, multiple perspectives and organisational relationships are first-class design elements rather than problems to eliminate",
     ],
     prototype: {
       src: "/loom/index.html",
@@ -154,7 +152,7 @@ export const projects: Record<string, Project> = {
       {
         title: "Research",
         description:
-          "LOOM builds on research insights from my master's thesis, carried out with an industry partner. That study is covered by a confidentiality agreement and cannot be shown here, so this case presents the design thinking it informed rather than the underlying research. The work draws on organizational sensemaking, AI-assisted collaboration, complex sociotechnical systems, Actor-Network Theory and knowledge visualization, and on the relationships between people, systems and organizational processes.",
+          "LOOM builds on research insights from my master's thesis, carried out with an industry partner. That study is covered by a confidentiality agreement and cannot be shown here, so this case presents the design thinking it informed rather than the underlying research. The work draws on organisational sensemaking, AI-assisted collaboration, complex sociotechnical systems, Actor-Network Theory and knowledge visualisation, and on the relationships between people, systems and organisational processes.",
       },
       {
         title: "Iteration & Reflection",
@@ -241,7 +239,7 @@ export const projects: Record<string, Project> = {
       "Usability Testing",
       "Onboarding",
     ],
-    engagement: "Internship at TechBBQ",
+    engagement: "Ongoing engagement at TechBBQ",
     overview:
       "Over about ten weeks at TechBBQ, Scandinavia's largest startup and tech event, I researched how staff find their tools and knowledge, tested three information architectures, and designed a high-fidelity Tool Hub prototype.",
     problem:

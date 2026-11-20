@@ -106,7 +106,9 @@ const entries: Entry[] = [
     title: greenmobility.title,
     disciplines: "User testing · UX analysis · Interaction design",
     year: greenmobility.year,
-    description: `${greenmobility.description}.`,
+    /* matches the homepage; the insight → decision pair below shows the testing */
+    description:
+      "A research-informed redesign exploring how users' needs change throughout a car-sharing journey.",
     place: "md:col-span-5 md:col-start-8 md:mt-14",
     visual: (
       // annotation: the screen, beside the insight it answers and the decision
@@ -223,7 +225,7 @@ const entries: Entry[] = [
           <div className="aspect-square overflow-hidden rounded-xl bg-white ring-1 ring-line">
             <Image
               src="/images/strava/personalized-concept.png"
-              alt="Personalized redesign concept developed with a research participant"
+              alt="Personalised redesign concept developed with a research participant"
               width={1200}
               height={1200}
               sizes="180px"

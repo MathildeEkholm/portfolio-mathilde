@@ -26,7 +26,7 @@ const screens: Screen[] = [
     alt: "Overview tab",
     title: "Where You Stand, at a Glance",
     description:
-      "Sync your wearables and see your complete fitness picture. Weekly performance metrics, streaks, and personalized insights help you understand what's working and where to push harder.",
+      "Sync your wearables and see your complete fitness picture. Weekly performance metrics, streaks, and personalised insights help you understand what's working and where to push harder.",
     anim: "left",
   },
   {
@@ -43,7 +43,7 @@ const screens: Screen[] = [
     alt: "Training tab",
     title: "Expert Guidance at Your Side",
     description:
-      "Connect with personalized coaching programs designed for your fitness journey. Video guides, live sessions, and progress tracking keep you motivated every step of the way.",
+      "Connect with personalised coaching programmes designed for your fitness journey. Video guides, live sessions, and progress tracking keep you motivated every step of the way.",
     anim: "left",
   },
   {
