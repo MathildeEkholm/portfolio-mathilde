@@ -11,7 +11,7 @@ export default function Home() {
         <div className="mx-auto grid max-w-5xl grid-cols-1 items-center gap-12 px-5 pb-16 pt-28 sm:px-8 sm:pt-32 md:grid-cols-2 md:gap-16 md:pb-24">
           <div>
             <p className="text-sm font-normal tracking-[0.09em] text-brand-soft">
-              PRODUCT DESIGNER
+              UX RESEARCHER &amp; PRODUCT DESIGNER
             </p>
             <h1 className="mt-4 text-5xl font-bold leading-[1] tracking-[-0.02em] text-brand sm:text-6xl md:text-7xl">
               Mathilde
@@ -19,9 +19,10 @@ export default function Home() {
               Ekholm
             </h1>
             <p className="mt-6 max-w-md text-lg text-ink-muted">
-              Aiming to design intuitive digital products by bridging UX
-              research, design &amp; prototyping to create experiences that put
-              users first.
+              I explore how people interact with complex systems and turn
+              research insights into intuitive digital experiences. From
+              understanding needs to testing solutions, I connect research,
+              design and technology.
             </p>
             <a
               href="#projects"

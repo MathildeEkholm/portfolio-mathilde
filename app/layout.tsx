@@ -8,9 +8,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Mathilde Ekholm, Product Designer",
+  title: "Mathilde Ekholm, UX Researcher & Product Designer",
   description:
-    "Product designer simplifying complex systems into intuitive, research-driven experiences. Selected work in UX, UI and AI-assisted design.",
+    "UX researcher and product designer in Copenhagen. I explore how people interact with complex systems and turn research insights into intuitive digital experiences.",
 };
 
 export default function RootLayout({

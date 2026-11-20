@@ -33,17 +33,17 @@ const perspectives = [
   {
     n: 1,
     title: "Understand the system",
-    body: "Explore people, processes, technologies and context.",
+    body: "Explore users, behaviours, needs and the wider context through qualitative research.",
   },
   {
     n: 2,
     title: "Connect the dots",
-    body: "Identify relationships, patterns and tensions.",
+    body: "Synthesise findings to uncover relationships, patterns, tensions and opportunities.",
   },
   {
     n: 3,
     title: "Make it tangible",
-    body: "Translate insights into design concepts, prototypes and tested experiences.",
+    body: "Translate insights into design principles, concepts and prototypes that can be evaluated with users.",
   },
 ];
 

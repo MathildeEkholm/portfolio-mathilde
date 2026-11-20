@@ -9,7 +9,7 @@ import Quote from "./Quote";
 export const metadata = {
   title: "Approach — Mathilde Ekholm",
   description:
-    "How Mathilde Ekholm works: connecting people, systems and technology, and turning research into something real.",
+    "How Mathilde Ekholm works as a UX researcher and product designer: qualitative research, systems thinking and turning insights into design decisions.",
 };
 
 /*
@@ -70,10 +70,11 @@ export default function Approach() {
                 people, systems and technology.
               </h1>
               <p className="mt-5 max-w-md text-base leading-relaxed text-ink-muted">
-                I design digital products by simplifying complex systems into
-                clear, usable experiences. Curiosity is where it starts: before
-                designing anything, I want to understand how things actually
-                work, and for whom.
+                My work begins with curiosity. Before designing a solution, I
+                want to understand the people, behaviours, relationships and
+                systems behind the problem. I use research to uncover what
+                matters, challenge assumptions and turn complexity into clear
+                design opportunities.
               </p>
             </div>
 
@@ -104,14 +105,16 @@ export default function Approach() {
               </div>
               <div className="space-y-4 text-base leading-relaxed text-ink-muted md:col-span-6 md:col-start-7 md:pt-9">
                 <p>
-                  My work is rooted in the relationships between people,
-                  technologies, processes and the organisations around them.
-                  Research sets the direction, and testing keeps it honest.
+                  I approach UX research as a way of understanding not only what
+                  people do, but why they do it — and how their experiences are
+                  shaped by the technologies, processes and organisations around
+                  them.
                 </p>
                 <p>
-                  In practice it is rarely linear: I move between understanding
-                  users, framing the problem and testing ideas, letting each round
-                  of feedback reshape the direction.
+                  My process is iterative rather than linear. I move between
+                  exploring context, identifying patterns, testing assumptions
+                  and translating insights into decisions that can be challenged
+                  and refined.
                 </p>
               </div>
             </div>
@@ -131,8 +134,9 @@ export default function Approach() {
                 </h2>
               </div>
               <p className="max-w-md text-sm leading-relaxed text-ink-subtle md:col-span-6 md:col-start-7 md:self-end">
-                I listen, involve the people around the problem, and turn what
-                I learn into something a team can build on.
+                Good research creates shared understanding. I involve the people
+                closest to a problem, communicate findings clearly and help teams
+                turn insights into decisions they can act on.
               </p>
             </div>
 
@@ -163,10 +167,10 @@ export default function Approach() {
               </h2>
               <p className="mt-4 text-[0.95rem] leading-relaxed text-ink-muted">
                 Outside of digital design, I spend time painting. It&apos;s a
-                different medium, but one that draws on the same curiosity,
-                patience and attention to detail. I enjoy exploring how small
-                decisions about colour, composition and perspective can change
-                the way something is experienced.
+                different medium, but it draws on the same curiosity, patience
+                and attention to detail. Painting reminds me to observe closely,
+                experiment with perspective and recognise how small decisions
+                can shape the bigger picture.
               </p>
             </div>
 

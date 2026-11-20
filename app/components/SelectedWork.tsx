@@ -182,9 +182,10 @@ export default function SelectedWork({
                 {techbbq.tagline}
               </p>
               <p className="mt-2 text-[0.95rem] leading-relaxed text-ink-subtle">
-                A focused, project-based UX engagement: researching how
-                TechBBQ&apos;s staff find their tools and knowledge, then
-                designing one shared place to start.
+                Researching how employees, volunteers and interns navigate
+                tools and knowledge — then translating their needs into a
+                shared digital workspace, shaped through iterative usability
+                testing.
               </p>
               {/* the index line drops its role text on phones, so it is restated here */}
               <p className="mt-4 text-xs tracking-[0.12em] text-ink-subtle uppercase sm:hidden">
@@ -332,9 +333,10 @@ export default function SelectedWork({
                 </Link>
               </h3>
               <p className="mt-2 text-[0.95rem] leading-relaxed text-ink-muted">
-                {greenmobility.description}. The map stays the anchor: before a
-                trip it helps you choose a car, during one it surfaces status
-                and support.
+                A research-informed redesign exploring how users&apos; needs
+                change throughout a car-sharing journey. Usability testing
+                helped identify what information matters before and during a
+                trip.
               </p>
               <CaseLink href="/projects/4" project={greenmobility.title} tone="gm" className="mt-3" />
             </Reveal>

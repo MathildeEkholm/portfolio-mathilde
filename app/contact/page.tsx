@@ -7,7 +7,7 @@ import ContactChannels from "./ContactChannels";
 export const metadata = {
   title: "Contact — Mathilde Ekholm",
   description:
-    "Get in touch with Mathilde Ekholm, product designer in Copenhagen, and see her experience, education and resume.",
+    "Get in touch with Mathilde Ekholm, UX researcher and product designer in Copenhagen, and see her experience, education and resume.",
 };
 
 /*
@@ -50,9 +50,10 @@ const earlier = [
     org: "Ernst & Young (EY)",
     role: "Digital Consultant (master's thesis)",
     when: "Jan – Jun 2026",
+    /* master's thesis research in collaboration with EY, not a consulting post */
     points: [
-      "Explored how a digital overview could support a complex internal evaluation process.",
-      "Mapped the people, processes and systems involved, and delivered design principles as the decision basis.",
+      "Investigated how digital performance evaluation systems shape what becomes visible and recognised as valuable work.",
+      "Conducted qualitative interviews, thematic analysis and exploratory design research to identify tensions between human experiences, organisational practices and digital representations.",
     ],
   },
   {
@@ -71,7 +72,7 @@ const education = [
     degree: "MSc, Digital Design & Interactive Technologies",
     school: "IT University of Copenhagen",
     when: "2024 – 2026",
-    body: "Design processes, situated technologies and applied AI. Thesis with EY.",
+    body: "Qualitative research, sociotechnical systems, research through design and human-centred digital technologies. Master's thesis in collaboration with EY.",
   },
   {
     degree: "BSc, Digital Design & Interactive Technologies",
@@ -81,11 +82,11 @@ const education = [
   },
 ];
 
-/* the resume's skills, grouped into a few readable lines rather than badges */
+/* expertise in a few readable lines rather than badges, research first */
 const expertise = [
-  { area: "Research", items: "UX research · Usability testing · Information architecture · User flows" },
-  { area: "Design", items: "Product design · UX/UI · UI design · Design systems · Internal tools" },
-  { area: "Prototyping", items: "Figma · Figma Make · Claude Code · AI-driven prototyping" },
+  { area: "UX research", items: "Qualitative interviews · Usability testing · Thematic analysis · Research synthesis · User needs" },
+  { area: "UX & product design", items: "Information architecture · User flows · Interaction design · UI design · Design systems" },
+  { area: "Methods & prototyping", items: "Co-design · Systems thinking · Figma · Figma Make · Claude Code · AI-assisted prototyping" },
   { area: "Languages", items: "Danish, native · English, fluent" },
 ];
 
@@ -112,9 +113,10 @@ export default function Contact() {
                 Have something in mind? <span className="text-brand">Let&apos;s talk.</span>
               </h1>
               <p className="mt-5 max-w-md text-base leading-relaxed text-ink-muted">
-                Whether it&apos;s an opportunity, a collaboration or a question
-                about my work, I&apos;d love to hear from you. I&apos;m always
-                curious about new challenges and the people behind them.
+                Whether you&apos;re looking for a UX Researcher, a Product
+                Designer or someone who connects both disciplines, I&apos;d love
+                to hear from you. I&apos;m always curious about new challenges,
+                meaningful collaborations and the people behind them.
               </p>
               <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
                 <a
@@ -156,18 +158,19 @@ export default function Contact() {
                 </p>
                 <p className="mt-1 text-sm text-ink-subtle">Sep 2026 – present</p>
               </div>
-              {/* one outcome-oriented summary; the figures live in the case study */}
+              {/* present tense: an ongoing engagement. The figures live in the
+                  case study, not here. */}
               <div className="md:col-span-8">
                 <p className="text-lg leading-relaxed text-ink-strong">
-                  Led the research and design of an internal Tool Hub that brings
-                  tools, handbook and onboarding into one place for employees,
-                  volunteers and interns.
+                  Leading UX research and design for an internal Tool Hub that
+                  brings together tools, organisational knowledge and onboarding
+                  resources for employees, volunteers and interns.
                 </p>
                 <p className="mt-3 text-[0.95rem] leading-relaxed text-ink-muted">
-                  From interviews and card sorting to a tested information
-                  architecture and a coded prototype refined through usability
-                  testing, handed over to the team and HR with onboarding
-                  journeys and a roadmap.
+                  My work spans interviews, research synthesis, information
+                  architecture, card sorting, prototyping and iterative usability
+                  testing. Findings inform design decisions, MVP priorities and
+                  recommendations for further development.
                 </p>
                 <Link
                   href="/projects/5"
@@ -233,7 +236,8 @@ export default function Contact() {
               <h2 className="text-sm font-semibold text-ink-strong">Expertise</h2>
               <dl className="mt-3 divide-y divide-line border-t border-ink-strong/80">
                 {expertise.map((x) => (
-                  <div key={x.area} className="grid grid-cols-[6.5rem_1fr] gap-4 py-4">
+                  /* label above the line on phones, beside it from sm up */
+                  <div key={x.area} className="grid grid-cols-1 gap-1.5 py-4 sm:grid-cols-[8.5rem_1fr] sm:gap-4">
                     <dt className="text-xs font-medium tracking-[0.14em] text-ink-subtle uppercase">{x.area}</dt>
                     <dd className="text-[0.95rem] leading-relaxed text-ink-strong">{x.items}</dd>
                   </div>

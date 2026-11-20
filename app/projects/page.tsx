@@ -6,7 +6,8 @@ import { projects } from "./data";
 
 export const metadata = {
   title: "Projects — Mathilde Ekholm",
-  description: "All case studies and selected work by Mathilde Ekholm.",
+  description:
+    "UX research and product design case studies by Mathilde Ekholm: internal tools, mobile, AI-assisted sensemaking and co-design.",
 };
 
 /*
@@ -62,9 +63,10 @@ const entries: Entry[] = [
     annotation: "Observe",
     accent: "text-bbq",
     title: techbbq.title,
-    disciplines: "UX Research, Information Architecture & Product Design",
+    disciplines: "Interviews · Information architecture · Usability testing",
     year: techbbq.year,
-    description: `${techbbq.description}.`,
+    description:
+      "Understanding how people find tools and knowledge, then using interviews, information architecture and usability testing to shape a more intuitive internal experience.",
     place: "md:col-span-6",
     visual: (
       // layering: the outcome leads, the research that shaped it is pinned over
@@ -102,7 +104,7 @@ const entries: Entry[] = [
     annotation: "Question",
     accent: "text-gm",
     title: greenmobility.title,
-    disciplines: "UX/UI & Mobile Experience",
+    disciplines: "User testing · UX analysis · Interaction design",
     year: greenmobility.year,
     description: `${greenmobility.description}.`,
     place: "md:col-span-5 md:col-start-8 md:mt-14",
@@ -142,9 +144,11 @@ const entries: Entry[] = [
     annotation: "Connect",
     accent: "text-brand",
     title: "LOOM",
-    disciplines: "AI, Sensemaking & Interaction Design",
+    disciplines: "Sensemaking · Systems thinking · Interaction design",
     year: loom.year,
-    description: `${loom.description}.`,
+    /* a conceptual exploration, not a launched product */
+    description:
+      "An exploratory AI-powered workspace investigating how organisations can make sense of fragmented information, perspectives and relationships.",
     place: "md:col-span-5",
     visual: (
       // extension: the network's rings carry on past the frame, and one of
@@ -192,9 +196,10 @@ const entries: Entry[] = [
     annotation: "Create",
     accent: "text-ink-strong",
     title: "Strava",
-    disciplines: "Co-design & User Experience",
+    disciplines: "Co-design · Participatory methods · UX design",
     year: strava.year,
-    description: `${strava.description}.`,
+    description:
+      "A co-designed training experience developed through collaborative exploration of user needs, priorities and possible interactions.",
     place: "md:col-span-6 md:col-start-7 md:mt-10",
     visual: (
       // juxtaposition: the workshop wall and the concept it produced
