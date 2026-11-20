@@ -17,19 +17,19 @@ export default function Quote({
 }) {
   return (
     <figure className="flex h-full flex-col">
-      <span aria-hidden className="block text-5xl leading-[0.6] font-bold text-brand/30 select-none">
-        &ldquo;
-      </span>
-      <blockquote className="mt-3 text-[1.05rem] leading-[1.6] font-medium text-ink-strong sm:text-lg">
-        <p>{text}</p>
+      {/* An understated pull quote: Inter's true italic in the brand teal,
+          regular weight, 15px (down from 18) at a 1.6 line height. Plain
+          typographic quote marks replace the oversized decorative one. */}
+      <blockquote className="text-[0.9375rem] leading-[1.6] font-normal text-brand italic">
+        <p>&ldquo;{text}&rdquo;</p>
       </blockquote>
       {/* pinned to the bottom, so both attributions line up across columns */}
       <figcaption className="mt-auto pt-6">
-        <span className="flex items-start gap-3 text-sm">
+        <span className="flex items-start gap-3">
           <span aria-hidden className="mt-2.5 h-px w-[30px] shrink-0 bg-brand" />
           <span>
-            <span className="block font-semibold text-ink-strong">{who}</span>
-            <span className="block text-ink-subtle">{where}</span>
+            <span className="block text-sm font-semibold text-ink-strong">{who}</span>
+            <span className="mt-0.5 block text-[0.8rem] text-ink-subtle">{where}</span>
           </span>
         </span>
         {/* present even when empty on desktop, so side-by-side attributions

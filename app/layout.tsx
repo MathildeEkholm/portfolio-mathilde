@@ -5,6 +5,9 @@ import "./globals.css";
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
+  // the true italic, used by the Approach page's quotations, so the browser
+  // never has to fake a slant
+  style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {
