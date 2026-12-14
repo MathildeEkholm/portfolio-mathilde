@@ -50,10 +50,10 @@ const earlier = [
     org: "Ernst & Young (EY)",
     role: "Digital Consultant (master's thesis)",
     when: "Jan – Jun 2026",
-    /* master's thesis research in collaboration with EY, not a consulting post */
+    /* an internal organisational case at EY, as part of the master's thesis */
     points: [
-      "Investigated how digital performance evaluation systems shape what becomes visible and recognised as valuable work.",
-      "Conducted qualitative interviews, thematic analysis and exploratory design research to identify tensions between human experiences, organisational practices and digital representations.",
+      "Mapped the people, processes and systems involved in an internal organisational case before designing anything.",
+      "Delivered design principles as the basis for the digital overview.",
     ],
   },
   {
@@ -61,8 +61,8 @@ const earlier = [
     role: "Marketing & SoMe Assistant",
     when: "2024 – 2026",
     points: [
-      "Created visual and digital content for web and social media across two business units.",
-      "Kept the visual identity consistent across channels and wrote B2B LinkedIn posts in Danish and English.",
+      "Produced digital content for web and social media, including graphic design, LinkedIn and WordPress.",
+      "Kept the visual identity consistent across platforms.",
     ],
   },
 ];
@@ -72,7 +72,7 @@ const education = [
     degree: "MSc, Digital Design & Interactive Technologies",
     school: "IT University of Copenhagen",
     when: "2024 – 2026",
-    body: "Qualitative research, sociotechnical systems, research through design and human-centred digital technologies. Master's thesis in collaboration with EY.",
+    body: "Design processes, situated technologies and applied AI. Master's thesis in collaboration with EY.",
   },
   {
     degree: "BSc, Digital Design & Interactive Technologies",
@@ -82,11 +82,12 @@ const education = [
   },
 ];
 
-/* expertise in a few readable lines rather than badges, research first */
+/* expertise in a few readable lines rather than badges, research first;
+   every item comes from the resume's skills or its TechBBQ methods */
 const expertise = [
-  { area: "UX research", items: "Qualitative interviews · Usability testing · Thematic analysis · Research synthesis · User needs" },
-  { area: "UX & product design", items: "Information architecture · User flows · Interaction design · UI design · Design systems" },
-  { area: "Methods & prototyping", items: "Co-design · Systems thinking · Figma · Figma Make · Claude Code · AI-assisted prototyping" },
+  { area: "UX research", items: "Interviews · Card sorting · Tree testing · Usability testing · Journey mapping" },
+  { area: "UX & product design", items: "Product design · UX/UI · Information architecture · User flows · Design systems" },
+  { area: "Methods & tools", items: "Co-design · Prototyping · Design sprints · Facilitation · Stakeholder management · Figma · Claude Code" },
   { area: "Languages", items: "Danish, native · English, fluent" },
 ];
 
@@ -154,23 +155,24 @@ export default function Contact() {
                   TechBBQ
                 </h2>
                 <p className="mt-2 text-sm font-medium text-ink-strong">
-                  UX Research &amp; Information Architecture Consultant
+                  UX Design &amp; Information Architecture Consultant
                 </p>
                 <p className="mt-1 text-sm text-ink-subtle">Sep 2026 – present</p>
               </div>
-              {/* present tense: an ongoing engagement. The figures live in the
-                  case study, not here. */}
+              {/* present tense: an ongoing engagement. Follows the resume; the
+                  figures live in the case study, not here. */}
               <div className="md:col-span-8">
                 <p className="text-lg leading-relaxed text-ink-strong">
-                  Leading UX research and design for an internal Tool Hub that
-                  brings together tools, organisational knowledge and onboarding
-                  resources for employees, volunteers and interns.
+                  Leading the research and design of a new Tool Hub that brings
+                  tools, handbooks and onboarding into one place for employees,
+                  volunteers and interns.
                 </p>
                 <p className="mt-3 text-[0.95rem] leading-relaxed text-ink-muted">
-                  My work spans interviews, research synthesis, information
-                  architecture, card sorting, prototyping and iterative usability
-                  testing. Findings inform design decisions, MVP priorities and
-                  recommendations for further development.
+                  I ran interviews, card sorting, usability tests and a tree test,
+                  iterating the information architecture through three versions,
+                  then built a high-fidelity coded prototype with Claude and
+                  tested it with employees. The handover includes the prototype,
+                  mapped onboarding journeys and the roadmap for H2 2027.
                 </p>
                 <Link
                   href="/projects/5"
