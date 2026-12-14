@@ -1,7 +1,7 @@
 import Link from "next/link";
 import SiteHeader from "../components/SiteHeader";
 import { Arrow } from "../components/ProjectMedia";
-import { channels } from "../contact-info";
+import { channels, RESUME_HREF } from "../contact-info";
 import ContactChannels from "./ContactChannels";
 
 export const metadata = {
@@ -16,13 +16,13 @@ export const metadata = {
  * numbered index lines, near-black type, turquoise as the personal accent).
  *
  * Source of truth for everything below 01 is the resume PDF it offers for
- * download (public/documents/mathilde-ekholm-resume-standard.pdf). Copy is
+ * download (public/documents/mathilde-ekholm-resume.pdf). Copy is
  * condensed from it, not invented.
  */
 
 const RESUME = {
-  href: "/documents/mathilde-ekholm-resume-standard.pdf",
-  meta: "PDF · 280 KB",
+  href: RESUME_HREF,
+  meta: "PDF · 2.2 MB",
 };
 const email = channels.find((c) => c.label === "Email")!;
 

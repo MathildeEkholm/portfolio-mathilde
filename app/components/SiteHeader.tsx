@@ -5,15 +5,47 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import ThemeToggle from "./ThemeToggle";
 import Logo from "./Logo";
+import { RESUME_HREF } from "../contact-info";
 
-// Contact is a page now; the old Contact and Resume overlays are retired and
-// the resume PDF is downloaded from /contact.
+// Resume is a PDF, not a page: it opens in a new tab and is never "current".
 const navLinks = [
   { label: "Overview", href: "/" },
   { label: "Projects", href: "/projects" },
   { label: "Approach", href: "/process" },
+  { label: "Resume", href: RESUME_HREF, file: true },
   { label: "Contact", href: "/contact" },
 ];
+
+/* a page link, or a plain anchor opening the PDF in a new tab */
+function NavItem({
+  link,
+  className,
+  current,
+  onClick,
+}: {
+  link: (typeof navLinks)[number];
+  className: string;
+  current: boolean;
+  onClick?: () => void;
+}) {
+  if (link.file) {
+    return (
+      <a href={link.href} target="_blank" rel="noopener" onClick={onClick} className={className}>
+        {link.label}
+      </a>
+    );
+  }
+  return (
+    <Link
+      href={link.href}
+      aria-current={current ? "page" : undefined}
+      onClick={onClick}
+      className={className}
+    >
+      {link.label}
+    </Link>
+  );
+}
 
 export default function SiteHeader() {
   const pathname = usePathname();
@@ -36,8 +68,8 @@ export default function SiteHeader() {
     setMenuOpen(false);
   }
 
-  const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href);
+  const isActive = (link: (typeof navLinks)[number]) =>
+    !link.file && (link.href === "/" ? pathname === "/" : pathname.startsWith(link.href));
 
   // Shared glass treatment, faded in once the page starts scrolling.
   const glass = `transition-all duration-300 ${
@@ -74,17 +106,15 @@ export default function SiteHeader() {
           >
             {navLinks.map((link) => (
               <li key={link.href}>
-                <Link
-                  href={link.href}
-                  aria-current={isActive(link.href) ? "page" : undefined}
+                <NavItem
+                  link={link}
+                  current={isActive(link)}
                   className={`${itemBase} ${
-                    isActive(link.href)
+                    isActive(link)
                       ? "bg-brand-muted text-brand"
                       : "text-brand hover:bg-brand-muted/50"
                   }`}
-                >
-                  {link.label}
-                </Link>
+                />
               </li>
             ))}
           </ul>
@@ -148,18 +178,16 @@ export default function SiteHeader() {
               <ul className="flex flex-col gap-1">
                 {navLinks.map((link) => (
                   <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      aria-current={isActive(link.href) ? "page" : undefined}
+                    <NavItem
+                      link={link}
+                      current={isActive(link)}
                       onClick={() => setMenuOpen(false)}
                       className={`block rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors duration-200 ${
-                        isActive(link.href)
+                        isActive(link)
                           ? "bg-brand-muted text-brand"
                           : "text-brand hover:bg-brand-muted/50"
                       }`}
-                    >
-                      {link.label}
-                    </Link>
+                    />
                   </li>
                 ))}
               </ul>

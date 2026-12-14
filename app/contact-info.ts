@@ -29,3 +29,7 @@ export const channels: Channel[] = [
     copy: "+45 3042 6782",
   },
 ];
+
+// The one place the resume PDF's address is kept: the header and /contact
+// both link to it.
+export const RESUME_HREF = "/documents/mathilde-ekholm-resume.pdf";
