@@ -11,7 +11,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Mathilde Ekholm, UX Researcher & Product Designer",
+  title: "Mathilde Ekholm, Product Designer",
   description:
     "UX researcher and product designer in Copenhagen. I explore how people interact with complex systems and turn research insights into intuitive digital experiences.",
 };
