@@ -231,7 +231,7 @@ export const projects: Record<string, Project> = {
       "A research-based internal hub for TechBBQ's tools, knowledge and onboarding",
     question:
       "How might one shared entry point support different roles without becoming another overwhelming collection of links?",
-    role: ["UX Research & Information Architecture Consultant"],
+    role: ["UX Design & IA Consultant"],
     focus: [
       "UX Research",
       "Information Architecture",

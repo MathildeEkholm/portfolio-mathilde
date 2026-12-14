@@ -155,7 +155,7 @@ export default function Contact() {
                   TechBBQ
                 </h2>
                 <p className="mt-2 text-sm font-medium text-ink-strong">
-                  UX Design &amp; Information Architecture Consultant
+                  UX Design &amp; IA Consultant
                 </p>
                 <p className="mt-1 text-sm text-ink-subtle">Sep 2026 – present</p>
               </div>

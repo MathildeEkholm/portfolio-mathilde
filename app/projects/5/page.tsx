@@ -23,7 +23,7 @@ const focus = [
 const meta = [
   {
     label: "Role",
-    value: "UX Research & Information Architecture Consultant",
+    value: "UX Design & IA Consultant",
   },
   { label: "Focus", value: focus.join(" · ") },
   /* an ongoing engagement, matching the Contact page and resume */
