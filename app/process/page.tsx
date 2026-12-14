@@ -9,7 +9,7 @@ import Quote from "./Quote";
 export const metadata = {
   title: "Approach — Mathilde Ekholm",
   description:
-    "How Mathilde Ekholm works as a UX researcher and product designer: qualitative research, systems thinking and turning insights into design decisions.",
+    "How Mathilde Ekholm works as a product designer: qualitative research, systems thinking and turning insights into design decisions.",
 };
 
 /*

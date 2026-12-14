@@ -7,7 +7,7 @@ import ContactChannels from "./ContactChannels";
 export const metadata = {
   title: "Contact — Mathilde Ekholm",
   description:
-    "Get in touch with Mathilde Ekholm, UX researcher and product designer in Copenhagen, and see her experience, education and resume.",
+    "Get in touch with Mathilde Ekholm, product designer in Copenhagen, and see her experience, education and resume.",
 };
 
 /*
@@ -114,9 +114,9 @@ export default function Contact() {
                 Have something in mind? <span className="text-brand">Let&apos;s talk.</span>
               </h1>
               <p className="mt-5 max-w-md text-base leading-relaxed text-ink-muted">
-                Whether you&apos;re looking for a UX Researcher, a Product
-                Designer or someone who connects both disciplines, I&apos;d love
-                to hear from you. I&apos;m always curious about new challenges,
+                Whether you&apos;re looking for a Product Designer or someone
+                who connects research and design, I&apos;d love to hear from
+                you. I&apos;m always curious about new challenges,
                 meaningful collaborations and the people behind them.
               </p>
               <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
